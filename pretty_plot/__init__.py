@@ -8,8 +8,10 @@ meant to be installed editable (``pip install -e``), so edits take effect
 without reinstalling.
 """
 
+from .corner_titles import corner_titles
 from .glow import GlowWarning, glow
 from .legend import LegendSizeWarning, SquashedPlotWarning, legend
+from .legend_split import legend_png, separate_legends
 from .theme import (
     CYBER_PUNK,
     DEFAULT_MODE,
@@ -22,6 +24,8 @@ from .theme import (
     NEON,
     RESOLUTIONS,
     PASTEL,
+    OKABE_ITO_DARK,
+    WARM_PASTEL,
     THEMES,
     TRON,
     TRON_ORANGE,
@@ -48,6 +52,8 @@ __all__ = [
     "DEFAULT_MODE",
     "NEON",
     "PASTEL",
+    "OKABE_ITO_DARK",
+    "WARM_PASTEL",
     "TRON",
     "TRON_ORANGE",
     "TRON_RED",
@@ -61,7 +67,10 @@ __all__ = [
     "legend",
     "LegendSizeWarning",
     "SquashedPlotWarning",
+    "corner_titles",
     "glow",
+    "legend_png",
+    "separate_legends",
     "GlowWarning",
     "zoom_inset",
     "zoom_lines",

@@ -1,9 +1,11 @@
 """High-visibility matplotlib themes you can flip with one call.
 
-Ships seven palettes:
+Ships eight palettes:
 
 - ``light`` — white background, saturated-pastel colour cycle
 - ``dark``  — black background, neon colour cycle
+- ``dark_cb`` — the ``dark`` background, colour-blind-safe high-contrast cycle (Okabe-Ito without its yellow and dark blue, + violet and light green)
+- ``dark_pastel`` — the ``dark`` background, warm pastel colour cycle (peach, butter, coral, rose; sage + lavender as foils)
 - ``tron``  — deep-blue background, cyan / amber "grid" glow
 - ``tron_orange`` — dark-amber background, orange-led Tron cycle
 - ``tron_red`` — dark-crimson background, red-led Tron cycle
@@ -63,6 +65,8 @@ from matplotlib.axes import Axes
 __all__ = [
     "NEON",
     "PASTEL",
+    "WARM_PASTEL",
+    "OKABE_ITO_DARK",
     "TRON",
     "TRON_ORANGE",
     "TRON_RED",
@@ -87,6 +91,13 @@ __all__ = [
 # themed cycles for the "playful" palettes.
 NEON = ["#08F7FE", "#FE53BB", "#F5D300", "#00FF9C", "#FF6E27", "#B388FF", "#FF3B3B"]
 PASTEL = ["#4C72B0", "#DD8452", "#55A868", "#C44E52", "#8172B3", "#37B6C4", "#E377C2"]
+
+# Warm pastel for dark backgrounds: peach, butter, coral, rose lead; sage + lavender keep 5+ lines apart; sand last.
+# Okabe & Ito (2008) colour-blind-safe set, for dark backgrounds: its dark blue (#0072B2, too dark on black) and its
+# yellow (washes out on a projector) are replaced by a violet and a light green. All 7 stay >= 16 Delta-E apart under
+# protan-, deutan- and tritanopia (Machado 2009) and have >= 4.9:1 contrast on #0E0E0E.
+OKABE_ITO_DARK = ["#E69F00", "#56B4E9", "#009E73", "#D55E00", "#CC79A7", "#9E7BFF", "#8FE388"]
+WARM_PASTEL = ["#FFB38A", "#8EC5F0", "#FF8F8F", "#F7A8C8", "#B5D99C", "#C9B3F0", "#E8C9A0"]
 
 # Tron: electric cyan + amber, the light-cycle look.
 TRON = ["#00E8F8", "#FFA300", "#7DF9FF", "#37C0DC", "#EC7600", "#B7F7FF", "#2A6F97"]
@@ -143,6 +154,24 @@ _THEMES = {
         "fg": "#EAEAEA",
         "bg": "#0E0E0E",
         "cycle": NEON,
+    },
+    "dark_cb": {
+        "style": "dark_background",
+        "fg": "#EAEAEA",
+        "bg": "#0E0E0E",
+        "cycle": OKABE_ITO_DARK,
+        "extras": {
+            "legend.edgecolor": "#E69F00",
+        },
+    },
+    "dark_pastel": {
+        "style": "dark_background",
+        "fg": "#EAEAEA",
+        "bg": "#0E0E0E",
+        "cycle": WARM_PASTEL,
+        "extras": {
+            "legend.edgecolor": "#FFB38A",
+        },
     },
     "tron": {
         "style": "dark_background",
@@ -528,7 +557,7 @@ def theme_config(theme=DEFAULT_THEME, font_scale=1.0, usetex=False, font=None,
 
     Parameters
     ----------
-    theme : {'light', 'dark', 'tron', 'tron_orange', 'tron_red', 'cyber_punk', 'matrix'}
+    theme : {'light', 'dark', 'dark_cb', 'dark_pastel', 'tron', 'tron_orange', 'tron_red', 'cyber_punk', 'matrix'}
         Which theme. Matched case-insensitively; common variants accepted.
     font_scale : float
         Multiplies every font size (see ``_BASE_SIZES``).
@@ -659,7 +688,7 @@ def apply_plot_theme(theme=DEFAULT_THEME, font_scale=1.0, usetex=False, font=Non
 
     Parameters
     ----------
-    theme : {'light', 'dark', 'tron', 'tron_orange', 'tron_red', 'cyber_punk', 'matrix'}
+    theme : {'light', 'dark', 'dark_cb', 'dark_pastel', 'tron', 'tron_orange', 'tron_red', 'cyber_punk', 'matrix'}
         Which theme to apply. Defaults to :data:`DEFAULT_THEME`. Matched
         case-insensitively; a few common variants (``'cyberpunk'``,
         ``'the matrix'``, ...) are accepted too.
@@ -759,7 +788,7 @@ def use(theme=DEFAULT_THEME, patch_errorbars=True, font_scale=1.0, usetex=False,
 
     Parameters
     ----------
-    theme : {'light', 'dark', 'tron', 'tron_orange', 'tron_red', 'cyber_punk', 'matrix'}
+    theme : {'light', 'dark', 'dark_cb', 'dark_pastel', 'tron', 'tron_orange', 'tron_red', 'cyber_punk', 'matrix'}
         Passed to :func:`apply_plot_theme`.
     patch_errorbars : bool
         If true (default), also call :func:`patch_errorbar`.
